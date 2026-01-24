@@ -1,0 +1,18 @@
+{
+  "name": "djk-research",
+  "version": "1.0.0",
+  "description": "두바이쫀득쿠키 리서치 플러그인",
+  "author": {
+    "name": "DJK Team",
+    "email": "markman0510@gmail.com"
+  },
+  "keywords": [
+    "dubai-cookie",
+    "stock-check",
+    "outbound-call",
+    "elevenlabs",
+    "visualization"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/cooco119/djk-research"
+}
