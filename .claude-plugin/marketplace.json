@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "두바이쫀득쿠키 리서치 플러그인",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -16,7 +16,7 @@
         "url": "https://github.com/cooco119/djk-research.git"
       },
       "description": "두바이쫀득쿠키 리서치 플러그인 - AI 전화로 재고 확인 및 시각화",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }
