@@ -1,0 +1,36 @@
+{
+  "name": "서울 베이커리/디저트",
+  "description": "두바이 쫀득 쿠키 판매 예상 매장 (더미 데이터)",
+  "stores": [
+    {
+      "name": "노티드 성수점",
+      "phone": "+82-2-1234-5678",
+      "address": "서울 성동구 성수동 2가",
+      "category": "bakery"
+    },
+    {
+      "name": "런던베이글뮤지엄 잠실",
+      "phone": "+82-2-2345-6789",
+      "address": "서울 송파구 잠실동",
+      "category": "bakery"
+    },
+    {
+      "name": "OO베이커리 강남",
+      "phone": "+82-2-3456-7890",
+      "address": "서울 강남구 역삼동",
+      "category": "bakery"
+    },
+    {
+      "name": "XX카페 홍대",
+      "phone": "+82-2-4567-8901",
+      "address": "서울 마포구 서교동",
+      "category": "cafe"
+    },
+    {
+      "name": "YY디저트 신촌",
+      "phone": "+82-2-5678-9012",
+      "address": "서울 서대문구 창천동",
+      "category": "dessert"
+    }
+  ]
+}
