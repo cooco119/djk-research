@@ -124,3 +124,186 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* 두쫀쿠 Theme - Dubai Chewy Cookie */
+@layer djk-theme {
+  :root {
+    /* Brand Colors */
+    --djk-pistachio: #7C9A6C;
+    --djk-pistachio-light: #9AB88A;
+    --djk-pistachio-dark: #5A7A4C;
+    --djk-kataifi: #D4A574;
+    --djk-kataifi-light: #E8C9A8;
+    --djk-kataifi-dark: #B8885A;
+    --djk-cream: #FFF8F0;
+    --djk-chocolate: #4A3728;
+
+    /* Status Colors */
+    --djk-success: #4ADE80;
+    --djk-success-glow: #22C55E;
+    --djk-warning: #FBBF24;
+    --djk-danger: #EF4444;
+    --djk-muted: #6B7280;
+
+    /* Dark Theme Background */
+    --djk-bg-dark: #0F0F1A;
+    --djk-bg-card: #1A1A2E;
+    --djk-bg-elevated: #252540;
+
+    /* Gradients */
+    --djk-gradient-intro: linear-gradient(135deg, #0F0F1A 0%, #1A1A2E 50%, #252540 100%);
+    --djk-gradient-success: linear-gradient(135deg, #4ADE80 0%, #22C55E 100%);
+    --djk-gradient-golden: linear-gradient(135deg, #D4A574 0%, #E8C9A8 50%, #D4A574 100%);
+  }
+}
+
+/* Mapbox overrides */
+.mapboxgl-map {
+  font-family: inherit;
+}
+
+.mapboxgl-ctrl-logo,
+.mapboxgl-ctrl-attrib {
+  display: none !important;
+}
+
+/* Custom scrollbar for dark theme */
+.djk-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.djk-scrollbar::-webkit-scrollbar-track {
+  background: var(--djk-bg-dark);
+}
+
+.djk-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--djk-bg-elevated);
+  border-radius: 3px;
+}
+
+.djk-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--djk-pistachio);
+}
+
+/* Pulse animation for markers */
+@keyframes djk-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.8;
+  }
+}
+
+@keyframes djk-wave {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes djk-heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.1);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.1);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes djk-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--djk-success-glow), 0 0 40px var(--djk-success-glow);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--djk-success-glow), 0 0 60px var(--djk-success-glow), 0 0 80px var(--djk-success-glow);
+  }
+}
+
+@keyframes djk-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+  75% {
+    transform: translateY(5px) rotate(-2deg);
+  }
+}
+
+@keyframes djk-stamp {
+  0% {
+    transform: scale(3) rotate(-15deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1) rotate(-12deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes djk-shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+@keyframes djk-sound-wave {
+  0% {
+    height: 4px;
+  }
+  50% {
+    height: 20px;
+  }
+  100% {
+    height: 4px;
+  }
+}
+
+.animate-djk-pulse {
+  animation: djk-pulse 2s ease-in-out infinite;
+}
+
+.animate-djk-wave {
+  animation: djk-wave 1.5s ease-out infinite;
+}
+
+.animate-djk-heartbeat {
+  animation: djk-heartbeat 1s ease-in-out infinite;
+}
+
+.animate-djk-glow {
+  animation: djk-glow 2s ease-in-out infinite;
+}
+
+.animate-djk-float {
+  animation: djk-float 4s ease-in-out infinite;
+}
+
+.animate-djk-stamp {
+  animation: djk-stamp 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.animate-djk-shake {
+  animation: djk-shake 0.5s ease-in-out;
+}
