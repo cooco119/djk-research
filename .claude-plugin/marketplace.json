@@ -1,23 +1,22 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "djk-research-marketplace",
-  "version": "1.0.0",
-  "description": "두바이쫀득쿠키 리서치 플러그인",
   "owner": {
     "name": "DJK Team",
     "email": "markman0510@gmail.com"
   },
+  "metadata": {
+    "description": "두바이쫀득쿠키 리서치 플러그인",
+    "version": "1.0.0"
+  },
   "plugins": [
     {
       "name": "djk-research",
-      "description": "두바이쫀득쿠키 리서치 플러그인 - AI 전화로 재고 확인 및 시각화",
-      "version": "1.0.0",
-      "author": {
-        "name": "DJK Team",
-        "email": "markman0510@gmail.com"
+      "source": {
+        "source": "url",
+        "url": "https://github.com/cooco119/djk-research.git"
       },
-      "source": "./",
-      "category": "productivity"
+      "description": "두바이쫀득쿠키 리서치 플러그인 - AI 전화로 재고 확인 및 시각화",
+      "version": "1.0.0"
     }
   ]
 }
