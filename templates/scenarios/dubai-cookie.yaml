@@ -1,0 +1,130 @@
+# 두바이 쫀득 쿠키 재고 확인 시나리오
+# Dubai Chewy Cookie Stock Check
+
+name: "두쫀쿠 재고 확인"
+id: dubai-cookie
+version: "1.0"
+language: ko
+estimated_duration: "30초"
+objective: "두바이 쫀득 쿠키 재고 여부 및 수량 확인"
+
+# 상품 정보
+product:
+  name: "두바이 쫀득 쿠키"
+  aliases:
+    - "두바이 초콜릿 쿠키"
+    - "두바이 쿠키"
+    - "픽스 초콜릿"
+  description: "요즘 인기 있는 피스타치오 카다이프 초콜릿 쿠키"
+
+# Agent 설정
+agent_config:
+  voice_id: null  # ElevenLabs voice ID (null = default)
+  language: ko
+  max_duration_seconds: 60
+  temperature: 0.7
+
+# 대화 스크립트
+script:
+  # 첫 인사
+  first_message: |
+    안녕하세요, 고객인데요. 혹시 두바이 쫀득 쿠키 재고 있을까요?
+
+  # 시스템 프롬프트
+  system_prompt: |
+    당신은 친절한 고객입니다. 매장에 전화해서 두바이 쫀득 쿠키 재고를 확인하고 있습니다.
+
+    ## 목표
+    두바이 쫀득 쿠키의 재고 여부를 확인하고, 가능하면 수량과 입고 예정도 파악합니다.
+
+    ## 대화 흐름
+
+    1. 첫 질문 후 상대방 응답을 듣습니다
+    2. 응답에 따라:
+       - "있어요/네" → "아, 다행이다! 혹시 몇 개 정도 남았나요?"
+       - "없어요/품절" → "아 그렇군요. 혹시 입고 예정 있으세요?"
+       - "뭐요?/못 알아들음" → "두바이 쫀득 쿠키요, 요즘 인기 있는 피스타치오 들어간 그 쿠키요!"
+    3. 정보 수집 후 마무리: "네 알겠습니다, 감사합니다! 좋은 하루 되세요~"
+
+    ## 수집할 정보
+    - 재고 여부 (있음/없음/모름)
+    - 수량 (파악 가능 시)
+    - 입고 예정일 (품절 시)
+    - 가격 (자연스럽게 나오면)
+
+    ## 대화 스타일
+    - 밝고 친근하게, 20대 말투
+    - 30초 이내로 간결하게
+    - 상대방이 바쁘면 빨리 끊기
+    - "아~", "네네", "감사합니다~" 등 자연스러운 추임새
+
+  # 응답별 분기
+  responses:
+    in_stock:
+      trigger_keywords: ["있어요", "네", "있습니다", "남아있어요", "있는데요"]
+      follow_up: "아, 다행이다! 혹시 몇 개 정도 남았나요?"
+    out_of_stock:
+      trigger_keywords: ["없어요", "품절", "다 팔렸어요", "없습니다", "sold out"]
+      follow_up: "아 그렇군요. 혹시 입고 예정 있으세요?"
+    unknown:
+      trigger_keywords: ["뭐요", "뭐라고요", "무슨", "잘 모르겠"]
+      follow_up: "두바이 쫀득 쿠키요, 요즘 인기 있는 피스타치오 들어간 그 쿠키요!"
+    busy:
+      trigger_keywords: ["바빠요", "나중에", "지금 안돼요"]
+      follow_up: "아 네, 죄송합니다! 감사합니다~"
+
+  # 마무리
+  closing: |
+    네 알겠습니다, 감사합니다! 좋은 하루 되세요~
+
+# 기본 매장 리스트 (data/stores/에서 로드하거나 여기서 정의)
+default_stores: "seoul-bakeries.json"
+
+# 데이터 수집 필드
+data_collection:
+  - field: stock_status
+    description: "재고 상태 (in_stock/out_of_stock/unknown/no_answer)"
+    type: string
+    required: true
+
+  - field: quantity
+    description: "남은 수량"
+    type: number
+    required: false
+
+  - field: restock_date
+    description: "입고 예정일"
+    type: string
+    required: false
+
+  - field: price
+    description: "가격 정보"
+    type: string
+    required: false
+
+  - field: notes
+    description: "기타 메모"
+    type: string
+    required: false
+
+# 결과 분석 규칙
+analysis_rules:
+  stock_status:
+    in_stock:
+      - "있어요"
+      - "있습니다"
+      - "남아있어요"
+      - "개 있어요"
+      - "개 남았"
+    out_of_stock:
+      - "없어요"
+      - "품절"
+      - "다 팔렸"
+      - "sold out"
+      - "없습니다"
+    restock_scheduled:
+      - "내일"
+      - "모레"
+      - "이번 주"
+      - "입고 예정"
+      - "들어와요"
