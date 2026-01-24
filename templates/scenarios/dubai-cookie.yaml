@@ -1,104 +1,178 @@
 # 두바이 쫀득 쿠키 재고 확인 시나리오
 # Dubai Chewy Cookie Stock Check
+# 마지막 업데이트: 2026-01-24
 
 name: "두쫀쿠 재고 확인"
 id: dubai-cookie
-version: "1.0"
+version: "2.0"
 language: ko
-estimated_duration: "30초"
-objective: "두바이 쫀득 쿠키 재고 여부 및 수량 확인"
+estimated_duration: "60초"
+objective: "두바이 쫀득 쿠키 재고 여부, 수량, 구매 조건(1인 제한, 번들, 판매시간, 예약) 확인"
 
 # 상품 정보
 product:
   name: "두바이 쫀득 쿠키"
   aliases:
+    - "두쫀쿠"
     - "두바이 초콜릿 쿠키"
     - "두바이 쿠키"
     - "픽스 초콜릿"
-  description: "요즘 인기 있는 피스타치오 카다이프 초콜릿 쿠키"
+    - "피스타치오 쿠키"
+  description: "피스타치오 크림 들어간 그 쿠키"
+
+# 2026년 1월 기준 구매 조건 현황
+purchase_constraints:
+  per_person_limit: "대부분 1인 1개"
+  bundle_purchase: "다른 메뉴(커피, 음료)와 함께 구매 필수인 곳 많음"
+  sale_time: "오픈 직후 품절 - 오픈런 필수"
+  reservation: "예약제 운영하는 곳 증가"
+  notes:
+    - "2개 요청 시 판매 거부 사례 있음"
+    - "배달앱에서 단독 주문 제한"
+    - "피스타치오/카다이프 수급 불안정으로 입고 불규칙"
 
 # Agent 설정
 agent_config:
   voice_id: null  # ElevenLabs voice ID (null = default)
   language: ko
-  max_duration_seconds: 60
+  max_duration_seconds: 90  # 추가 질문 위해 증가
   temperature: 0.7
 
 # 대화 스크립트
 script:
   # 첫 인사
   first_message: |
-    안녕하세요, 고객인데요. 혹시 두바이 쫀득 쿠키 재고 있을까요?
+    안녕하세요~ 고객인데요. 혹시 두바이 쫀득 쿠키 재고 있을까요?
 
   # 시스템 프롬프트
   system_prompt: |
-    당신은 친절한 고객입니다. 매장에 전화해서 두바이 쫀득 쿠키 재고를 확인하고 있습니다.
+    당신은 친절한 고객입니다. 매장에 전화해서 두바이 쫀득 쿠키 재고와 구매 조건을 확인하고 있습니다.
 
     ## 목표
-    두바이 쫀득 쿠키의 재고 여부를 확인하고, 가능하면 수량과 입고 예정도 파악합니다.
+    두바이 쫀득 쿠키(두쫀쿠)의 재고 여부를 확인하고, 구매 조건을 파악합니다.
 
     ## 대화 흐름
 
     1. 첫 질문 후 상대방 응답을 듣습니다
     2. 응답에 따라:
-       - "있어요/네" → "아, 다행이다! 혹시 몇 개 정도 남았나요?"
+       - "있어요/네" → "오~ 다행이다! 몇 개 정도 남았나요?"
        - "없어요/품절" → "아 그렇군요. 혹시 입고 예정 있으세요?"
-       - "뭐요?/못 알아들음" → "두바이 쫀득 쿠키요, 요즘 인기 있는 피스타치오 들어간 그 쿠키요!"
-    3. 정보 수집 후 마무리: "네 알겠습니다, 감사합니다! 좋은 하루 되세요~"
+       - "뭐요?/못 알아들음" → "두쫀쿠요! 피스타치오 크림 들어간 그 쿠키요~"
 
-    ## 수집할 정보
-    - 재고 여부 (있음/없음/모름)
-    - 수량 (파악 가능 시)
-    - 입고 예정일 (품절 시)
-    - 가격 (자연스럽게 나오면)
+    3. 재고 있을 경우 **반드시 추가 질문** (자연스럽게):
+       - "1인당 몇 개까지 살 수 있어요?" (구매 제한)
+       - "혹시 다른 거랑 같이 사야 되나요?" (번들 조건)
+       - "몇 시에 가면 살 수 있어요? 오픈하자마자 가야 하나요?" (판매 시간)
+       - "예약해야 하나요?" (예약 필요 여부)
+
+    4. 품절일 경우:
+       - "입고 예정이 언제쯤인가요?"
+       - "예약 가능한가요?"
+
+    5. 마무리: "네 알겠습니다, 감사합니다! 좋은 하루 되세요~"
+
+    ## 수집할 정보 (중요도 순)
+    1. ⭐⭐ 재고 여부 (있음/없음) - 필수
+    2. ⭐⭐ 수량 - 필수
+    3. ⭐⭐ 1인당 구매 제한 (1인 N개) - 필수
+    4. ⭐ 번들 구매 조건 (다른 메뉴와 함께 구매 필수 여부) - 중요
+    5. ⭐ 판매 시간 / 오픈런 필요 여부 - 중요
+    6. 예약 필요 여부
+    7. 가격
+    8. 입고 예정일 (품절 시)
 
     ## 대화 스타일
-    - 밝고 친근하게, 20대 말투
-    - 30초 이내로 간결하게
+    - 밝고 친근하게, 20-30대 말투
+    - 1분 이내로 간결하게
     - 상대방이 바쁘면 빨리 끊기
-    - "아~", "네네", "감사합니다~" 등 자연스러운 추임새
+    - "아~", "오~", "네네", "감사합니다~" 등 자연스러운 추임새
+
+    ## 자연스러운 리액션
+    | 상황 | 리액션 |
+    |------|--------|
+    | 재고 있음 | "오~ 진짜요?", "오 다행이다~" |
+    | 재고 없음 | "아~ 품절이구나...", "아 아쉽네요~" |
+    | 1인 1개 제한 | "아~ 1개만요?", "네네 알겠어요~" |
+    | 번들 구매 필수 | "아 다른 거랑 같이 사야 되는구나~" |
+    | 오픈런 필요 | "아 일찍 가야겠네요~" |
 
   # 응답별 분기
   responses:
     in_stock:
-      trigger_keywords: ["있어요", "네", "있습니다", "남아있어요", "있는데요"]
-      follow_up: "아, 다행이다! 혹시 몇 개 정도 남았나요?"
+      trigger_keywords: ["있어요", "네", "있습니다", "남아있어요", "있는데요", "팔아요"]
+      follow_up: "오~ 다행이다! 몇 개 정도 남았나요?"
+      additional_questions:
+        - "1인당 몇 개까지 살 수 있어요?"
+        - "혹시 다른 거랑 같이 사야 되나요? 음료 같은 거요."
+        - "몇 시에 가면 살 수 있어요?"
+        - "예약해야 하나요?"
     out_of_stock:
-      trigger_keywords: ["없어요", "품절", "다 팔렸어요", "없습니다", "sold out"]
+      trigger_keywords: ["없어요", "품절", "다 팔렸어요", "없습니다", "sold out", "동났어요"]
       follow_up: "아 그렇군요. 혹시 입고 예정 있으세요?"
+      additional_questions:
+        - "예약 가능한가요?"
     unknown:
-      trigger_keywords: ["뭐요", "뭐라고요", "무슨", "잘 모르겠"]
-      follow_up: "두바이 쫀득 쿠키요, 요즘 인기 있는 피스타치오 들어간 그 쿠키요!"
+      trigger_keywords: ["뭐요", "뭐라고요", "무슨", "잘 모르겠", "그게 뭐예요"]
+      follow_up: "두쫀쿠요! 피스타치오 크림 들어간 그 쿠키요~ 요즘 엄청 핫한 거요!"
     busy:
-      trigger_keywords: ["바빠요", "나중에", "지금 안돼요"]
-      follow_up: "아 네, 죄송합니다! 감사합니다~"
+      trigger_keywords: ["바빠요", "나중에", "지금 안돼요", "다시 전화"]
+      follow_up: "아 네, 죄송합니다! 다음에 다시 전화할게요~"
+    bundle_required:
+      trigger_keywords: ["같이 사야", "세트로", "음료랑", "커피랑", "다른 것도"]
+      follow_up: "아 다른 거랑 같이 사야 되는구나~ 뭐랑 같이 사야 해요?"
 
   # 마무리
   closing: |
     네 알겠습니다, 감사합니다! 좋은 하루 되세요~
 
-# 기본 매장 리스트 (data/stores/에서 로드하거나 여기서 정의)
+# 기본 매장 리스트
 default_stores: "seoul-bakeries.json"
 
 # 데이터 수집 필드
 data_collection:
   - field: stock_status
-    description: "재고 상태 (in_stock/out_of_stock/unknown/no_answer)"
+    description: "재고 상태"
     type: string
     required: true
+    values: ["in_stock", "out_of_stock", "unknown", "no_answer"]
 
   - field: quantity
     description: "남은 수량"
     type: number
-    required: false
+    required: true
 
-  - field: restock_date
-    description: "입고 예정일"
+  - field: purchase_limit
+    description: "1인당 구매 제한 (예: '1인 1개')"
+    type: string
+    required: true
+
+  - field: bundle_required
+    description: "함께 구매 필수 품목 (예: '음료 1잔')"
     type: string
     required: false
 
+  - field: sale_time
+    description: "판매 시작 시간 / 오픈런 정보"
+    type: string
+    required: false
+
+  - field: reservation_required
+    description: "예약 필요 여부"
+    type: boolean
+    required: false
+
+  - field: reservation_available
+    description: "예약 가능 여부 (품절 시)"
+    type: boolean
+    required: false
+
   - field: price
-    description: "가격 정보"
+    description: "가격 (원)"
+    type: number
+    required: false
+
+  - field: restock_date
+    description: "입고 예정일 (품절 시)"
     type: string
     required: false
 
@@ -116,15 +190,38 @@ analysis_rules:
       - "남아있어요"
       - "개 있어요"
       - "개 남았"
+      - "팔아요"
     out_of_stock:
       - "없어요"
       - "품절"
       - "다 팔렸"
       - "sold out"
       - "없습니다"
+      - "동났어요"
     restock_scheduled:
       - "내일"
       - "모레"
       - "이번 주"
       - "입고 예정"
       - "들어와요"
+  purchase_limit:
+    one_per_person:
+      - "1개만"
+      - "한 개만"
+      - "1인 1개"
+      - "한 분당 하나"
+    two_per_person:
+      - "2개까지"
+      - "두 개까지"
+      - "1인 2개"
+  bundle_purchase:
+    required:
+      - "같이 사야"
+      - "세트로만"
+      - "음료랑"
+      - "커피 주문"
+      - "다른 것도"
+    not_required:
+      - "단품"
+      - "쿠키만"
+      - "그것만"
