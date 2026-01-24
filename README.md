@@ -1,6 +1,47 @@
 # djk-research
 
-두바이쫀득쿠키 리서치 플러그인
+두바이쫀득쿠키 리서치 플러그인 - AI 전화로 매장 재고를 자동 확인합니다.
+
+---
+
+## 설치 방법
+
+### 1. ElevenLabs API 설정
+
+이 플러그인은 ElevenLabs MCP를 사용하여 전화를 발신합니다.
+
+```bash
+# ElevenLabs API 키 발급
+# https://elevenlabs.io/app/settings/api-keys
+
+# 환경변수 설정 후 Claude Code 실행
+export ELEVENLABS_API_KEY=your-api-key && claude
+```
+
+### 2. Marketplace 등록
+
+```bash
+# Claude Code에서 마켓플레이스 추가
+/plugin marketplace add https://github.com/cooco119/djk-research
+```
+
+### 3. 플러그인 설치
+
+```bash
+# 마켓플레이스에서 플러그인 설치
+/plugin add djk-research
+```
+
+### 4. 설치 확인
+
+```bash
+# Claude Code에서 실행
+두쫀쿠 재고 확인해줘
+```
+
+ElevenLabs 연결이 확인되면 설치 완료입니다.
+
+---
 
 ## 구조
 
