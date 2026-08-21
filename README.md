@@ -1,3 +1,5 @@
+
+
 # djk-research
 
 두바이쫀득쿠키 리서치 플러그인 - AI 전화로 매장 재고를 자동 확인합니다.
@@ -59,6 +61,7 @@ djk-research/
 │   ├── stores/                # 매장 데이터
 │   │   └── seoul-bakeries.json
 │   └── results/               # 통화 결과 저장
+├── .mcp.json                  # ElevenLabs MCP 설정
 └── .claude-plugin/
 ```
 
